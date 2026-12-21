@@ -22,18 +22,18 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         nginx \
         pdftk \
-        php8.5-bcmath \
-        "php8.5-cli=8.5.14-*" \
-        php8.5-curl \
-        "php8.5-fpm=8.5.14-*" \
-        php8.5-intl \
-        php8.5-mbstring \
-        php8.5-mysql \
-        php8.5-opentelemetry \
-        php8.5-redis \
-        php8.5-sqlite3 \
-        php8.5-xml \
-        php8.5-zip \
+        php8.6-bcmath \
+        "php8.6-cli=8.6.1-*" \
+        php8.6-curl \
+        "php8.6-fpm=8.6.1-*" \
+        php8.6-intl \
+        php8.6-mbstring \
+        php8.6-mysql \
+        php8.6-opentelemetry \
+        php8.6-redis \
+        php8.6-sqlite3 \
+        php8.6-xml \
+        php8.6-zip \
         supervisor \
     && apt-get purge -y --auto-remove curl \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
@@ -66,7 +66,7 @@ COPY --chmod=755 docker/production/entrypoint /usr/local/bin/entrypoint
 COPY docker/production/healthcheck /usr/local/bin/healthcheck
 COPY docker/production/nginx.conf /etc/nginx/nginx.conf
 COPY docker/production/logging/ /etc/nginx/logging/
-COPY docker/production/php-fpm.conf /etc/php/8.5/fpm/php-fpm.conf
+COPY docker/production/php-fpm.conf /etc/php/8.6/fpm/php-fpm.conf
 COPY docker/production/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY --from=vendor --chown=www-data:www-data /var/www/html /var/www/html
 
