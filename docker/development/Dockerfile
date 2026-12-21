@@ -31,7 +31,7 @@ RUN apt-get update && apt-get upgrade -y \
     && apt-get update \
     && apt-get install -y \
         libgd3 \
-        "php8.5-cli=8.5.12-*" \
+        "php8.5-cli=8.5.14-*" \
         php8.5-dev \
         php8.5-pgsql \
         php8.5-sqlite3 \

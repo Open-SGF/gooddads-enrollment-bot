@@ -29,7 +29,7 @@ final class TestParticipantRecord extends Command
     {
         $id = $this->argument('id');
 
-        if (! is_string($id) || ! is_numeric($id)) {
+        if (! is_numeric($id)) {
             $this->error('Invalid participant ID.');
 
             return self::FAILURE;

@@ -35,8 +35,7 @@ final class PollNeonParticipants extends Command
     {
         try {
             $dateOption = $this->option('date');
-            throw_if($dateOption !== null && ! is_string($dateOption), InvalidArgumentException::class, 'Invalid date format. Expected Y-m-d, e.g. 2026-06-16');
-            $date = is_string($dateOption) && $dateOption !== '' ? $this->parseDate($dateOption) : Date::today('America/Chicago');
+            $date = $dateOption !== null && $dateOption !== '' ? $this->parseDate($dateOption) : Date::today('America/Chicago');
         } catch (InvalidArgumentException $invalidArgumentException) {
             $this->error($invalidArgumentException->getMessage());
 
