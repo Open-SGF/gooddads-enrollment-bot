@@ -4,7 +4,7 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "laravel/framework": "^13.7",
         "laravel/tinker": "^3.0.2",
         "league/oauth2-client": "^2.9",
@@ -28,8 +28,8 @@
         "laravel/sail": "^1.53",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "pestphp/pest": "^4.0",
-        "pestphp/pest-plugin-laravel": "^4.0",
+        "pestphp/pest": "^5.0",
+        "pestphp/pest-plugin-laravel": "^5.0",
         "rector/rector": "^2.2"
     },
     "autoload": {
@@ -102,7 +102,7 @@
             "tbachert/spi": true
         },
         "platform": {
-            "php": "8.5.0"
+            "php": "8.6.0"
         }
     },
     "minimum-stability": "stable",
