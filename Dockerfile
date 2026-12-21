@@ -23,9 +23,9 @@ RUN apt-get update \
         nginx \
         pdftk \
         php8.5-bcmath \
-        "php8.5-cli=8.5.12-*" \
+        "php8.5-cli=8.5.14-*" \
         php8.5-curl \
-        "php8.5-fpm=8.5.12-*" \
+        "php8.5-fpm=8.5.14-*" \
         php8.5-intl \
         php8.5-mbstring \
         php8.5-mysql \
