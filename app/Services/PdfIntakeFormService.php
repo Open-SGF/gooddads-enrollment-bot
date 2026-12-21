@@ -8,6 +8,7 @@ use App\DTOs\ParticipantUpdateData;
 use App\DTOs\PdfGenerationResultDTO;
 use Exception;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use mikehaertl\pdftk\Pdf;
 
@@ -38,17 +39,12 @@ final class PdfIntakeFormService
         $tmpFile = $pdf->getTmpFile();
         $contents = file_get_contents($tmpFile->getFileName());
 
-        if ($contents === false) {
-            // Clean up the temporary file before throwing
-            $tmpFile->delete = false; // Prevent temp file from being deleted twice
-            @unlink($tmpFile->getFileName());
+        $tmpFile->delete = false; // Prevent temp file from being deleted twice
+        File::delete($tmpFile->getFileName());
 
+        if ($contents === false) {
             throw new Exception('Failed to read generated PDF file: '.$tmpFile->getFileName());
         }
-
-        // Clean up the temporary file
-        $tmpFile->delete = false; // Prevent temp file from being deleted twice
-        unlink($tmpFile->getFileName());
 
         return new PdfGenerationResultDTO(
             filename: $filename,
