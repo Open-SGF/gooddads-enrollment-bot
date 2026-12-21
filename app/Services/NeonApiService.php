@@ -545,12 +545,12 @@ final readonly class NeonApiService
 
         // Fallback fetchers for tables missing from a person's bulk data
         $fetchFallback = [
-            'persons' => fn (string $id): array => $this->fetchPersonContactInfo($id, false),
-            'persons_applications_children' => fn (string $id): array => $this->fetchPersonChildren($id, true),
-            'persons_applications' => fn (string $id): array => $this->fetchPersonDisclosure($id, true),
-            'persons_assessment_worksheet' => fn (string $id): array => $this->fetchPersonAssessment($id, true),
-            'persons_introductory_survey' => fn (string $id): array => $this->fetchPersonSurvey($id, true),
-            'persons_service_plan' => fn (string $id): array => $this->fetchPersonServicePlan($id, true),
+            'persons' => $this->fetchPersonContactInfo(?, false),
+            'persons_applications_children' => $this->fetchPersonChildren(?, true),
+            'persons_applications' => $this->fetchPersonDisclosure(?, true),
+            'persons_assessment_worksheet' => $this->fetchPersonAssessment(?, true),
+            'persons_introductory_survey' => $this->fetchPersonSurvey(?, true),
+            'persons_service_plan' => $this->fetchPersonServicePlan(?, true),
         ];
 
         // Build the person_id -> full record map
